@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>camera products</title>
+    <style>
+          
+
+body {
+    font-family: Inter, system-ui, Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: oklab(31.020999999999997% 0.00136 0.00039);
+    
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--header-bg);
+    backdrop-filter: blur(6px);
+    box-shadow: none;
+    padding: 1rem 0;
+    
+}
+
+.container.brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo img {
+    height: 90px;
+    width: auto;
+}
+
+.logo strong {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.logo div {
+    font-size: 12px;
+    color: #fff;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    color: hsl(0, 0%, 0%);
+    transition: all 0.3s ease;
+    text-decoration: dashed;
+    
+    
+}
+
+nav ul li a:hover {
+    color: #14ff72cb;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+
+@media(max-width:900px) {
+    .container.brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    nav ul li a {
+        display: block;
+        width: 100%;
+        color: #fff;
+    }
+    .logo img {
+        height: 40px;
+    }
+}
+
+
+
+        .container {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+        }
+        .product {
+            background: greenyellow;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s; 
+            
+        }
+        .product:hover {
+            transform: translateY(-5px);
+            
+            
+        }
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .product h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+        .product p {
+            color: #555;
+        }
+
+        .product button {
+            background: hsl(0, 7%, 5%);
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .product button:hover {
+            background: #0056b3;
+            
+        }
+        footer {
+            text-align: center;
+            background: #000;
+            color: #fff;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+    <div class="container brand-row">
+      <div class="logo">
+        <img src="logo 2.png" alt="PhotoLab logo">
+        <div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="section.html">Categories</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+         
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+
+
+
+<div class="container">
+    
+    
+    <div class="product"><img src="p49.webp"><h3>Camera Model 1</h3><p>High quality digital camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    
+    <div class="product"><img src="p2.jpg"><h3>Camera Model 2</h3><p>Professional DSLR camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+
+    <div class="product"><img src="p3.jpg"><h3>Camera Model 3</h3><p>4K video shooting camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+
+    
+
+     <div class="product"><img src="p44.webp"><h3>Camera Model 4</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p45.webp"><h3>Camera Model 5</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p51.webp"><h3>Camera Model 6</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p47.webp"><h3>Camera Model 7</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    <div class="product"><img src="p48.webp"><h3>Camera Model 8</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p11.jpg"><h3>Camera Model 9</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p4.jpg"><h3>Camera Model 10</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p5.jpg"><h3>Camera Model 11</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p6.jpg"><h3>Camera Model 12</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p7.jpg"><h3>Camera Model 13</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p8.webp"><h3>Camera Model 14</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    <div class="product"><img src="p9.webp"><h3>Camera Model 15</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p10.webp"><h3>Camera Model 16</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p11.webp"><h3>Camera Model 17</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p12.jfif"><h3>Camera Model 18</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p13.jfif"><h3>Camera Model 19</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p14.jfif"><h3>Camera Model 20</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p15.jfif"><h3>Camera Model 21</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p16.jfif"><h3>Camera Model 22</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p17.jfif"><h3>Camera Model 23</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p18.webp"><h3>Camera Model 24</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p19.webp"><h3>Camera Model 25</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p20.webp"><h3>Camera Model 26</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    <div class="product"><img src="p21.webp"><h3>Camera Model 27</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p22.webp"><h3>Camera Model 28</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p44.webp"><h3>Camera Model 29</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p23.webp"><h3>Camera Model 30</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p24.webp"><h3>Camera Model 31</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p25.webp"><h3>Camera Model 32</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p26.webp"><h3>Camera Model 33</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p27.webp"><h3>Camera Model 34</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p28.webp"><h3>Camera Model 35</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p29.webp"><h3>Camera Model 36</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p30.webp"><h3>Camera Model 37</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p31.webp"><h3>Camera Model 38</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p32.webp"><h3>Camera Model 39</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p33.webp"><h3>Camera Model 40</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p34.webp"><h3>Camera Model 41</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p35.webp"><h3>Camera Model 42</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p36.webp"><h3>Camera Model 43</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p50.webp"><h3>Camera Model 44</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p38.webp"><h3>Camera Model 45</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p39.webp"><h3>Camera Model 46</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p40.webp"><h3>Camera Model 47</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    <div class="product"><img src="p41.jfif"><h3>Camera Model 48</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+     <div class="product"><img src="p42.jfif"><h3>Camera Model 49</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+    <div class="product"><img src="p43.webp"><h3>Camera Model 50</h3><p>High performance camera.</p><p>Price: $350</p>
+            <button onclick="addToCart()">Add to Cart</button></div>
+
+</div>
+
+<footer>© 2025 Camera Store. All Rights Reserved.
+       
+</footer>
+
+
+</body>
+</html>

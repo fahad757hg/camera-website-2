@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    z-index: -1;
+    box-sizing: border-box;
+}
+
+.nav1{
+    color: greenyellow;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    
+}
+
+.main1{
+    height: 105px;
+    width:150px;
+    position: relative;
+    right:180px;
+}
+
+.video-background {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+
+.content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: 'Anton', sans-serif;
+  font-size: 23px;
+  color: greenyellow;
+  padding: 0 10px;
+  width: 90%;
+  max-width: 700px;
+  z-index: 10;
+}
+
+.ul1{
+    display: flex;
+    list-style: none;
+    font-size:x-large;
+    gap: 40px;
+    position: relative;
+    left: 40px;
+}
+
+
+
+
+        .section2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 10%;
+  background: rgba(0, 0, 0, 0.8);
+  color: greenyellow;
+  gap: 50px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(6px);
+  position: relative;
+  overflow: hidden;
+}
+
+.section2::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section2 p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  max-width: 600px;
+  z-index: 1;
+  text-align: justify;
+  color: greenyellow;
+  animation: fadeInLeft 1s ease forwards;
+}
+
+.section2 img.huspic {
+  width: 450px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  z-index: 1;
+  animation: fadeInRight 1s ease forwards;
+}
+
+.section2 img.huspic:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.2);
+}
+
+.span1{
+   font-size: larger;
+   font-weight: bold;
+}
+
+.section3 {
+  color: greenyellow;
+  background-image: url("imj.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  backdrop-filter: brightness(0.7);
+}
+
+.section3 h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+}
+
+.sec3div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.sec3div div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 20px 30px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 180px;
+  height: 200px;
+}
+
+.sec3div div:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.sec3div img {
+  height: 90px;
+  width: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: black;
+  padding: 15px 40px;
+  color: #fff;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  position: relative;
+  z-index: 10;
+}
+
+    </style>
+</head>
+<body>
+      <nav class="nav1">
+<div><img class="main1" src="logo 2.png"></div>
+<div><ul class="ul1">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="section.html">Categories</a><li>
+    <li><a href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+
+</nav>
+
+
+
+    <section class="section2 fade-up">
+
+<p><span class="span1">About Us:</span><br>
+
+Welcome to our Camera Store, your trusted place for all photography and videography needs. Since 1991<br>
+ We’re not just a name — we’re a mindset.
+
+we have been providing high-quality digital cameras, DSLR cameras, mirrorless cameras, handycams, and all types of camera accessories. Our goal is to help every customer capture their important moments with perfect clarity. <br>
+and passion meets performance. Whether you’re a fighter, a strategist, or a survivor — this is your arena.<br>
+
+Our mission is to deliver excellent photography products with friendly support, helping you create beautiful photos and videos. We believe in innovation, quality, and customer satisfaction.</p>
+
+<img class="huspic" src="imj.jpg">
+
+</section>
+<section id="sec3div" class="section3 fade-up">
+    <h1>DISCOVER OUR CATEGORIES</h1>
+    <div class="sec3div">
+        <div><a href="#camera"></a><img class="gun1"src="canon.png"><img src="brand 1.png"></a>Brand 1</div>
+        <div><a href="#camera"></a><img class="bul"src="nickole.png"><img src="brand 2.png">Brand 2</div>
+        <div><a href="#camera"></a><img class="opt"src="leica.png"><img src="brand 5.webp">Brand 3</div>
+        <div><a href="#camera"></a><img class="airgun"src="pasnaote.png"><img src="brand 4.png">Brand 4</div>
+        
+    </div>
+</section>
+
+<footer>
+  <div class="rights">
+    All Rights Reserved © 2025
+  </div>
+</footer>
+
+</body>
+</html>

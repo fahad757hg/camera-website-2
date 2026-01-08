@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>camera section</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+:root {
+    --accent: #0b6efd;
+    --muted: #666;
+    --bg: #f5f7fb;
+    --header-bg: rgba(0,0,0,0.3); 
+}
+
+
+body {
+    font-family: Inter, system-ui, Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: oklab(31.020999999999997% 0.00136 0.00039);
+    
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--header-bg);
+    backdrop-filter: blur(6px);
+    box-shadow: none;
+    padding: 1rem 0;
+}
+
+
+.container.brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo img {
+    height: 90px;
+    width: auto;
+}
+
+.logo strong {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.logo div {
+    font-size: 12px;
+    color: #fff;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: greenyellow;
+    background: rgba(255,255,255,0.2);
+}
+
+
+@media(max-width:900px) {
+    .container.brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    nav ul li a {
+        display: block;
+        width: 100%;
+        color: #fff;
+    }
+    .logo img {
+        height: 40px;
+    }
+}
+
+
+.carousel{
+    width: 100vw;
+    height: 100vh;
+    margin-top: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel .list .item{
+    width: 180px;
+    height: 250px;
+    position: absolute;
+    top: 80%;
+    transform: translateY(-70%);
+    left: 70%;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    background-position: 50% 50%;
+    background-size: cover;
+    z-index: 100;
+    transition: 1s;
+}
+
+.carousel .list .item:nth-child(1),
+.carousel .list .item:nth-child(2){
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel .list .item:nth-child(3){
+    left: 67%;
+}
+
+.carousel .list .item:nth-child(4){
+    left: calc(67% + 200px);
+}
+
+.carousel .list .item:nth-child(5){
+    left: calc(67% + 400px);
+}
+
+.carousel .list .item:nth-child(6){
+    left: calc(67% + 600px);
+}
+
+.carousel .list .item:nth-child(n+7){
+    left: calc(67% + 800px);
+    opacity: 0;
+}
+
+.list .item .content{
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    width: 400px;
+    text-align: left;
+    color: #fff;
+    display: none;
+}
+
+.list .item:nth-child(2) .content{
+    display: block;
+}
+
+.content .title{
+    font-size: 100px;
+    text-transform: uppercase;
+    color: greenyellow;
+    font-weight: bold;
+    line-height: 1;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+.content .name{
+    font-size: 100px;
+    text-transform: uppercase;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 3px 4px 4px rgba(0,0,0,0.8);
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+}
+
+.content .des{
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    margin-left: 5px;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.9s 1 forwards;
+}
+
+.content .btn{
+    margin-left: 5px;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 1.2s 1 forwards;
+}
+
+.content .btn button{
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border: 2px solid #fff;
+}
+
+.content .btn button:nth-child(1){
+    margin-right: 15px;
+}
+
+.content .btn button:nth-child(2){
+    background: transparent;
+    color: greenyellow;
+    border: 2px solid #fff;
+    transition: 0.3s;
+}
+
+.content .btn button:nth-child(2):hover{
+    background-color: #14ff72cb;
+    color: #fff;
+    border-color: greenyellow;
+}
+
+@keyframes animate {
+    from{
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+    to{
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+
+
+.arrows{
+    position: absolute;
+    top: 80%;
+    right: 52%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.arrows button{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: greenyellow;
+    color: #fff;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: monospace;
+    font-weight: bold;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.arrows button:hover{
+    background: #fff;
+    color: #000;
+}
+
+/* time running */
+.carousel .timeRunning{
+    position: absolute;
+    z-index: 1000;
+    width: 0%;
+    height: 4px;
+    background-color: greenyellow;
+    left: 0;
+    top: 0;
+    animation: runningTime 7s linear 1 forwards;
+}
+
+@keyframes runningTime {
+    from{width: 0%;}
+    to{width: 100%;}
+}
+
+/* Responsive Design */
+@media screen and (max-width: 999px){
+    header{
+        padding-left: 50px;
+    }
+    .list .item .content{
+        left: 50px;
+    }
+    .content .title, .content .name{
+        font-size: 70px;
+    }
+    .content .des{
+        font-size: 16px;
+    }
+}
+
+@media screen and (max-width: 690px){
+    header nav a{
+        font-size: 14px;
+        margin-right: 0;
+    }
+    .list .item .content{
+        top: 40%;
+    }
+    .content .title, .content .name{
+        font-size: 45px;
+    }
+    .content .btn button{
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+
+
+
+@media(max-width:900px) {
+    .container.brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    nav ul li {
+        width: 100%;
+    }
+    nav ul li a {
+        display: block;
+        width: 100%;
+    }
+    .logo img {
+        height: 40px;
+    }
+}
+
+
+
+
+.carousel{
+    width: 100vw;
+    height: 100vh;
+    margin-top: -50px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel .list .item{
+    width: 180px;
+    height: 250px;
+    position: absolute;
+    top: 80%;
+    transform: translateY(-70%);
+    left: 70%;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    background-position: 50% 50%;
+    background-size: cover;
+    z-index: 100;
+    transition: 1s;
+}
+
+.carousel .list .item:nth-child(1),
+.carousel .list .item:nth-child(2){
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel .list .item:nth-child(3){
+    left: 67%;
+}
+
+.carousel .list .item:nth-child(4){
+    left: calc(67% + 200px);
+}
+
+.carousel .list .item:nth-child(5){
+    left: calc(67% + 400px);
+}
+
+.carousel .list .item:nth-child(6){
+    left: calc(67% + 600px);
+}
+
+.carousel .list .item:nth-child(n+7){
+    left: calc(67% + 800px);
+    opacity: 0;
+}
+
+
+
+
+
+.list .item .content{
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    width: 400px;
+    text-align: left;
+    color: #fff;
+    display: none;
+}
+
+.list .item:nth-child(2) .content{
+    display: block;
+}
+
+.content .title{
+    font-size: 100px;
+    text-transform: uppercase;
+    color: #14ff72cb;
+    font-weight: bold;
+    line-height: 1;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+.content .name{
+    font-size: 100px;
+    text-transform: uppercase;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 3px 4px 4px rgba(255, 255, 255, 0.8);
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+}
+
+.content .des{
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    margin-left: 5px;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.9s 1 forwards;
+}
+
+.content .btn{
+    margin-left: 5px;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 1.2s 1 forwards;
+}
+
+.content .btn button{
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border: 2px solid #fff;
+}
+
+.content .btn button:nth-child(1){
+    margin-right: 15px;
+}
+
+.content .btn button:nth-child(2){
+    background: transparent;
+    color: #14ff72cb;
+    border: 2px solid #fff;
+    transition: 0.3s;
+}
+
+.content .btn button:nth-child(2):hover{
+    background-color: #14ff72cb;
+    color: #fff;
+    border-color: #14ff72cb;
+}
+
+
+@keyframes animate {
+    
+    from{
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+
+
+
+
+
+
+
+
+.arrows{
+    position: absolute;
+    top: 80%;
+    right: 52%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.arrows button{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #14ff72cb;
+    color: #fff;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: monospace;
+    font-weight: bold;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.arrows button:hover{
+    background: #fff;
+    color: #000;
+}
+
+
+/* time running */
+.carousel .timeRunning{
+    position: absolute;
+    z-index: 1000;
+    width: 0%;
+    height: 4px;
+    background-color: #14ff72cb;
+    left: 0;
+    top: 0;
+    animation: runningTime 7s linear 1 forwards;
+}
+
+@keyframes runningTime {
+    
+    from{width: 0%;}
+    to{width: 100%;}
+
+}
+
+
+
+
+@media screen and (max-width: 999px){
+    
+    header{
+        padding-left: 50px;
+    }
+
+    .list .item .content{
+        left: 50px;
+    }
+
+    .content .title, .content .name{
+        font-size: 70px;
+    }
+
+    .content .des{
+        font-size: 16px;
+    }
+
+}
+
+@media screen and (max-width: 690px){
+    header nav a{
+        font-size: 14px;
+        margin-right: 0;
+    }
+
+    .list .item .content{
+        top: 40%;
+    }
+
+    .content .title, .content .name{
+        font-size: 45px;
+    }
+
+    .content .btn button{
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+
+.container{
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+      margin: 20%;
+    }
+
+    
+    .row1{
+      display: flex;
+      gap: 20px;
+
+    }
+
+    .card{
+      width: 180px;
+      height: 240px;
+      border-radius: 25px;
+      background: #ddd;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 12px 12px 30px #bdbdbd,
+                  -12px -12px 30px #ffffff;
+      
+    }
+
+    .card img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card.active{
+      transform: scale(1.3);
+    }
+
+
+    .card img:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover img {
+    transform: scale(1.1);
+}
+
+  
+    .description{
+      width: 320px;
+      background: greenyellow;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 10px 10px 25px #bdbdbd,
+                  -10px -10px 25px #ffffff;
+      
+    }
+
+    .description h2{
+      margin-bottom: 10px;
+    }
+
+    .description p{
+      line-height: 1.6;
+      color: #333;
+    }
+
+
+.canon-section {
+    padding: 40px;
+    background-color:  oklab(lightness a b);
+    
+}
+
+.canon-container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border: 1px solid lab(52.39% 78.47 64.51);
+    padding: 20px;
+    background-color: greenyellow;   
+}
+.canon-logo img {
+    width: 120px;
+}
+
+.canon-image img {
+    width: 300px;
+    border-radius: 8px;
+}
+
+.canon-details h2 {
+    color: #c40000;
+    margin-bottom: 10px;
+}
+
+.canon-details p {
+    color: #333;
+    line-height: 1.6;
+}
+
+.canon-details ul {
+    padding-left: 20px;
+}
+
+.canon-details ul li {
+    margin-bottom: 6px;
+}
+.canon-details button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #c40000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+canon-details button:hover {
+    background-color: #a30000;
+}
+footer {
+            text-align: center;
+            background: #000;
+            color: #fff;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+</style>
+<body>
+    <header>
+    <div class="container brand-row">
+      <div class="logo">
+        <img src="logo 2.png" alt="PhotoLab logo">
+        <div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="section.html">Categories</li>
+          <li><a href="contact.html">Contact Us</a></li>
+          
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<div class="carousel">
+
+    <div class="list">
+
+      <div class="item" style="background-image: url(pic1.jpg);">
+        <div class="content">
+          <div class="title">Pentax K-70</div>
+          <div class="name">Pentax</div>
+          <div class="des">The Pentax K-70 is a weather-sealed DSLR camera built for outdoor use.
+            It delivers high image quality with a durable body design.
+            This camera is well suited for nature and adventure photography.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="item" style="background-image: url(pic2.jpg);">
+
+        <div class="content">
+          <div class="title">Alpha A99 Mark II</div>
+          <div class="name">Sony</div>
+          <div class="des">The Sony Alpha A99 Mark II is a high-end professional camera.
+            It features a 42.4-megapixel full-frame sensor for extremely sharp images.
+            This camera is suitable for sports, wildlife, and professional photography.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(pic3.jpg);">
+
+        <div class="content">
+          <div class="title">Alpha A58</div>
+          <div class="name">Sony</div>
+          <div class="des">The Sony Alpha A58 is an entry-level DSLR-style camera with a 20.1-megapixel
+            sensor.
+            It offers fast autofocus and good image quality.
+            This camera is lightweight and easy to handle for beginners</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(pic4.jpg);">
+
+        <div class="content">
+          <div class="title">Nikon D750</div>
+          <div class="name">Nikon</div>
+          <div class="des">The Nikon D750 is a professional full-frame DSLR camera.
+            It offers excellent dynamic range and fast, accurate autofocus performance.
+            This model is commonly used for event and portrait photography..</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(pic5.jpg);">
+
+        <div class="content">
+          <div class="title">Nikon D5300</div>
+          <div class="name">Nikon</div>
+          <div class="des">The Nikon D5300 includes a 24.2-megapixel sensor with built-in Wi-Fi and GPS.
+            It performs well in low-light conditions and captures sharp images.
+            This camera is ideal for travel and outdoor photography.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(pic6.jpg);">
+
+        <div class="content">
+          <div class="title">Canon EOS 5D Mark II</div>
+          <div class="name">Canon</div>
+          <div class="des">The Canon EOS 5D Mark II is a professional DSLR camera with a full-frame sensor.
+            It offers excellent image quality and strong low-light performance.
+            This model is widely used for wedding, studio, and cinematic photography.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(photo/pic7.jpg);">
+
+        <div class="content">
+          <div class="title">Canon EOS 1500D</div>
+          <div class="name">Canon</div>
+          <div class="des">The Canon EOS 1500D comes with a 24.1-megapixel sensor for high-resolution photos.
+            It supports Wi-Fi and NFC, making it easy to share images wirelessly.
+            This camera is popular among beginners, vloggers, and students.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="item" style="background-image: url(photo/pic8.jpg);">
+
+        <div class="content">
+          <div class="title">Canon EOS 1200D</div>
+          <div class="name">Canon</div>
+          <div class="des">The Canon EOS 1200D is an entry-level DSLR camera designed for beginners.
+            It features an 18-megapixel APS-C sensor that delivers clear and sharp images.
+            The camera is easy to use and ideal for learning the basics of photography.</div>
+          <div class="btn">
+            <button>See More</button>
+            <button>Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+  
+    <div class="arrows">
+      <button class="prev">
+         <button class="next">>
+      </button>
+    </div>
+
+
+
+    <div class="timeRunning"></div>
+
+  </div>
+  <script src="script.js"></script>
+
+
+
+
+
+  <main id="camera" class="container">
+    <h2>Our Products</h2>
+
+    <select id="categorySelect">
+      <option value="all">All Categories</option>
+      <option value="Camera">Camera</option>
+      <option value="Lens">Lens</option>
+    </select>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+  <div class="container">
+
+    
+    <div class="row1">
+
+      <div class="card" data-title="Camera One"
+        data-desc="Yeh camera beginners ke liye perfect hai. Image quality achi hai, body strong hai aur daily use ke liye best option maana jata hai.">
+        <a href="#sec3div"> <img src="t7.jpeg"></a>
+        
+      </div>
+
+      <div class="card" data-title="Camera Two"
+        data-desc="Is camera ka focus system fast hai aur low-light performance bohat achi hai. Professionals isay events ke liye use karte hain.">
+        <a href="#Sony"> <img src="T2.jpeg"></a>
+        
+      </div>
+
+      <div class="card" data-title="Camera Three"
+        data-desc="Yeh camera vlogging aur video recording ke liye famous hai. Lightweight hone ki wajah se travel ke liye ideal hai.">
+        <a href="#Nikon"> <img src="t8.jpeg"></a>
+        
+      </div>
+
+      <div class="card" data-title="Camera Four"
+        data-desc="High resolution sensor aur advanced features ke sath yeh camera premium category me aata hai. Long term investment ke liye best hai.">
+        <a href="#Panasonic"> <img src="T1.webp"></a>
+        
+      </div>
+
+    </div>
+
+    
+    <div class="description" id="descBox">
+      <h2>Select a product</h2>
+      <p>Kisi bhi card par click karo, us ki complete description yahan show hogi.</p>
+    </div>
+
+  </div>
+
+
+
+  <section class="canon-section">
+    <div id="sec3div" class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC1.jfif" alt="Canon Logo">
+        </div>
+
+    
+        <div class="canon-image">
+            <img src="brand 1.png" alt="Canon Camera">
+        </div>
+
+        
+        <div class="canon-details">
+            <h2>Canon EOS R6 Mark III</h2>
+            <p>
+                Canon EOS R6 Mark III Mirrorless Camera with RF 24-105mm f/4 L IS USM Lens
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+
+    <div class="canon-container">
+
+      
+        <div class="canon-logo">
+            <img src="PC2.jfif" alt="Canon Logo">
+        </div>
+
+        
+        <div class="canon-image">
+            <img src="brand 1.png" alt="Canon Camera">
+        </div>
+
+        
+        <div class="canon-details">
+            <h2>Canon EOS R6 Mark III</h2>
+            <p>
+                Canon EOS R6 Mark III Mirrorless Camera with RF 24-105mm f/4-7.1 IS STM Lens
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC3.jfif" alt="Canon Logo">
+        </div>
+
+      
+        <div class="canon-image">
+            <img src="brand 1.png" alt="Canon Camera">
+        </div>
+
+    
+        <div class="canon-details">
+            <h2>Canon EOS R6</h2>
+            <p>
+                Canon EOS R6 Mark III Mirrorless Camera
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+    
+        <div class="canon-logo">
+            <img src="PC4.jfif" alt="Canon Logo">
+        </div>
+
+      
+        <div class="canon-image">
+            <img src="brand 1.png" alt="Canon Camera">
+        </div>
+
+      
+        <div class="canon-details">
+            <h2>Canon EOS C400 Cinema Camera</h2>
+            <p>
+                Capture stunning visuals with the Canon EOS C400's impressive 6K full-frame CMOS sensor.
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+
+    <div id="Nikon" class="canon-container">
+
+        
+        <div class="canon-logo">
+            <img src="PC5.webp" alt="Canon Logo">
+        </div>
+
+      
+        <div class="canon-image">
+            <img src="brand 2.png" alt="Canon Camera">
+        </div>
+
+        
+        <div class="canon-details">
+            <h2>Nikon Z8 Mirrorless Camera</h2>
+            <p>
+                With the Nikon Z8 Camera, you’ll receive so much power and technology at a truly affordable level
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC6.webp" alt="Canon Logo">
+        </div>
+
+    
+        <div class="canon-image">
+            <img src="brand 2.png" alt="Canon Camera">
+        </div>
+
+    
+        <div class="canon-details">
+            <h2>Nikon Z 7II Mirrorless Camera with 24-70mm f/4 S</h2>
+            <p>
+                NIKKOR Z 24-70mm f/4 S Lens included for versatility.
+                Superb low light performance: ISO up to 25600.
+
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+        
+        <div class="canon-logo">
+            <img src="PC7.webp" alt="Canon Logo">
+        </div>
+
+        
+        <div class="canon-image">
+            <img src="brand 2.png" alt="Canon Camera">
+        </div>
+
+        
+        <div class="canon-details">
+            <h2>Nikon ME-D10 Directional Shotgun Microphone</h2>
+            <p>
+                Capture crystal-clear audio with superior sound quality, perfect for professional filmmaking.
+                Achieve precise directionality, isolating your subject's voice while minimizing background noise effectively.
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+        
+        <div class="canon-logo">
+            <img src="PC8.webp" alt="Canon Logo">
+        </div>
+
+        
+        <div class="canon-image">
+            <img src="brand 2.png" alt="Canon Camera">
+        </div>
+
+        
+        <div class="canon-details">
+            <h2>Nikon 10x42 PROSTAFF P3 Waterproof Roof</h2>
+            <p>
+                10x42 Binoculars: Powerful magnification, clear view.
+                Waterproof binoculars: Reliable in any weather.
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+
+     <div id="Sony" class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC9.jfif" alt="Canon Logo">
+        </div>
+
+        
+        <div class="canon-image">
+            <img src="brand 3.png" alt="Canon Camera">
+        </div>
+        <div class="canon-details">
+            <h2>Sony Alpha a7 V Mirrorless Camera</h2>
+            <p>
+                Full-frame partially stacked Exmor RS CMOS sensor with approximately 33.0 effective megapixels
+                Newly developed BIONZ XR2 image processing engine with built-in AI
+                Excellent image quality
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+     <div class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC10.jfif" alt="Canon Logo">
+        </div>
+
+
+        <div class="canon-image">
+            <img src="brand 3.png" alt="Canon Camera">
+        </div>
+
+  
+        <div class="canon-details">
+            <h2>Sony Alpha a7 V Mirrorless Camera with FE 28-70mm f/3.5-5.6 OSS II Lens</h2>
+            <p>
+                Full-frame partially stacked Exmor RS CMOS sensor with approximately 33.0 effective megapixels
+                Newly developed BIONZ XR2 image processing engine with built-in AI
+                Excellent image quality
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+     <div class="canon-container">
+
+
+        <div class="canon-logo">
+            <img src="PC11.jfif" alt="Canon Logo">
+        </div>
+
+
+        <div class="canon-image">
+            <img src="brand 3.png" alt="Canon Camera">
+        </div>
+
+
+        <div class="canon-details">
+            <h2>Sony FE 28-70mm f/3.5-5.6 OSS II Lens</h2>
+            <p>
+                Small, light, full-frame zoom lens covers 28-70mm with minimal change in lens length
+                One ED and three aspherical elements suppress aberration
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+     <div class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC12.webp" alt="Canon Logo">
+        </div>
+
+  
+        <div class="canon-image">
+            <img src="brand 3.png" alt="Canon Camera">
+        </div>
+
+
+        <div class="canon-details">
+            <h2>Sony FX3 Full-Frame Cinema Line Camera</h2>
+            <p>
+                Capture stunning visuals with the Sony FX3's full-frame sensor, perfect for cinematic video.
+                Enjoy incredible low light performance with high ISO capabilities, ideal for night shoots.
+                Record in 4K at up to 120fps for smooth slow-motion footage, enhancing creative storytelling.
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+
+    <div class="canon-container">
+
+
+        <div class="canon-logo">
+            <img src="PC13.webp" alt="Canon Logo">
+        </div>
+
+
+        <div class="canon-image">
+            <img src="brand 4.png" alt="Canon Camera">
+        </div>
+
+        <div class="canon-details">
+            <h2>Panasonic LUMIX S1RII Mirrorless Camera</h2>
+            <p>
+                Capture stunning detail with 44.3 Megapixels.
+                Exceptional low light performance up to ISO 51200.
+                Achieve sharp focus with advanced autofocus system
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div class="canon-container">
+
+
+        <div class="canon-logo">
+            <img src="PC19.webp" alt="Canon Logo">
+        </div>
+
+
+        <div class="canon-image">
+            <img src="brand 4.png" alt="Canon Camera">
+        </div>
+
+
+        <div class="canon-details">
+            <h2>Panasonic LUMIX S5II Mirrorless Camera with S 24-60mm f/2.8 Lens</h2>
+            <p>
+                Capture breathtaking 24.2MP full-frame images with stunning clarity and detail, perfect for professional photography.
+                Experience rapid and precise autofocus speed, ensuring you never miss a moment, even with fast-moving subjects.
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div id="Nikon" class="canon-container">
+
+
+        <div class="canon-logo">
+            <img src="PC21.webp" alt="Canon Logo">
+        </div>
+
+
+        <div class="canon-image">
+            <img src="brand 4.png" alt="Canon Camera">
+        </div>
+
+
+        <div class="canon-details">
+            <h2>Panasonic LUMIX ZS99 Digital Camera Point and Shoot Pocket-sized Camera</h2>
+            <p>
+                0.3MP sensor ensures superior image quality.
+                30x optical zoom for versatile distant shots.
+                Compact design for exceptional portability. 
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+    <div id="Panasonic" class="canon-container">
+
+  
+        <div class="canon-logo">
+            <img src="PC20.webp" alt="Canon Logo">
+        </div>
+
+  
+        <div class="canon-image">
+            <img src="brand 4.png" alt="Canon Camera">
+        </div>
+
+      
+        <div class="canon-details">
+            <h2>Panasonic LUMIX S9 Mirrorless Camera</h2>
+            <p>
+                Compact full-frame mirrorless camera with superior low-light performance
+                REAL TIME LUT for in-camera color grading and quick social media sharing
+            </p>
+
+            <ul>
+                <li>24.1 MP APS-C CMOS Sensor</li>
+                <li>DIGIC 8 Image Processor</li>
+                <li>4K Video Recording</li>
+                <li>Dual Pixel CMOS AF</li>
+            </ul>
+
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>© 2025 Camera Store. All Rights Reserved.
+       
+</footer>
+   
+
+</body>
+</html>
